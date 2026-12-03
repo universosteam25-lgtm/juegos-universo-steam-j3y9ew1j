@@ -131,6 +131,37 @@ input.small{font:600 16px Quicksand,Arial,sans-serif;letter-spacing:0;text-align
 .gt{display:block;margin-top:4px;font-size:12px;font-weight:700;color:var(--mut,#7a6aa8)}
 .tabs button small{opacity:.8;margin-left:5px}
 .secT{font:700 18px Fredoka,sans-serif;margin:18px 0 8px;color:var(--pd)}
+
+/* ===== B36: banner con imagen, bloqueo, prueba gratis y ventana de salida ===== */
+.g .e{aspect-ratio:16/9;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;font-size:0}
+.g .e img{width:100%;height:100%;object-fit:cover;display:block}
+.g .e img.def{width:auto;height:66%;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.22))}
+.g.gc .e.nod{background:var(--gp)}
+.g .lkb{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:rgba(61,43,122,.9);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.g .lkb svg{width:18px;height:18px}
+.g.lk .e img:not(.def){filter:saturate(.7) brightness(.9)}
+.btn.lockb{background:#8a7fc0;box-shadow:0 4px 0 #5f55a0}
+.lockBar{background:#FFF3CD;color:#6b4e00;border:2px solid #FFE08A;border-radius:18px;padding:12px 14px;font-weight:700;font-size:14px;margin:0 0 14px;text-align:center}
+.lockBar.ok{background:#E3F9EC;color:#14653f;border-color:#A9E8C6}
+.lockBar[hidden]{display:none}
+.trialBox{background:linear-gradient(135deg,#FFE3EE,#E7E0FF);border:2px dashed #FF8FB8;border-radius:20px;padding:14px;margin:6px 0 14px;text-align:center}
+.trialBox .trialT{font:600 18px Fredoka,sans-serif;color:#5B3FD1}
+.trialBox .hint{color:#4b3a7a}
+.trialCode{display:inline-block;border:0;border-radius:16px;padding:10px 18px;background:#fff;color:#6B4FE0;font:700 21px Quicksand,monospace;letter-spacing:2px;white-space:nowrap;cursor:pointer;box-shadow:0 4px 0 #cdbfff;-webkit-tap-highlight-color:transparent}
+.trialCode:active{transform:translateY(3px);box-shadow:none}
+.trialState{font-weight:700;font-size:14px;margin:0 0 10px;text-align:center}
+@keyframes shk{0%,100%{transform:translateX(0);box-shadow:0 10px 30px rgba(156,136,255,.18)}15%{transform:translateX(-7px)}30%{transform:translateX(7px)}45%{transform:translateX(-5px)}60%{transform:translateX(5px)}75%{box-shadow:0 0 0 6px rgba(255,107,157,.55)}}
+.card.shake{animation:shk .7s ease}
+#exitDlg{position:fixed;inset:0;z-index:300;background:rgba(40,25,90,.66);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));animation:fadeIn .2s ease}
+#exitDlg[hidden]{display:none!important}
+.exCard{width:100%;max-width:380px;background:linear-gradient(180deg,var(--card),var(--bg));border:3px solid var(--p);border-radius:32px;padding:26px 22px 22px;text-align:center;box-shadow:0 22px 60px rgba(0,0,0,.5);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+.exStar{width:84px;height:84px;border-radius:50%;background:#e9fffe;box-shadow:0 6px 18px rgba(156,136,255,.45);animation:latidoIco 1.6s ease-in-out infinite}
+.exCard h2{font-family:Fredoka,sans-serif;font-size:25px;margin:12px 0 6px;color:var(--pd)}
+@media(prefers-color-scheme:dark){.exCard h2{color:#c9bbff}}
+.exCard p{margin:0 0 16px;font-weight:600;font-size:15px;color:var(--mut)}
+.exCard .btn{margin-top:10px}
+.exCard .btn.stay{background:linear-gradient(135deg,#5FD1D3,#9C88FF);box-shadow:0 4px 0 #6B4FE0;font-size:20px;padding:17px}
+@media(prefers-reduced-motion:reduce){.exStar,.exCard,#exitDlg,.card.shake{animation:none}}
 </style>
 </head>
 <body>
@@ -269,32 +300,26 @@ input.small{font:600 16px Quicksand,Arial,sans-serif;letter-spacing:0;text-align
 </header>
 
 <section id="vAct" hidden>
-  <div class="card">
-    <h2>🎟️ Activa tu código</h2>
-    <p class="hint">Escribe el código que te entregó Universo STEAM. Queda guardado en este dispositivo y después podrás jugar también sin internet.</p>
+  <div class="card" id="actCard">
+    <h2 id="actT">🔒 Escribe un código para jugar</h2>
+    <p class="hint" id="actH"></p>
+    <div class="trialBox" id="trialBox" hidden>
+      <div class="trialT">🎁 Prueba gratis por <b id="trDays">10</b> días</div>
+      <p class="hint" style="margin:4px 0 10px">Escribe este código de prueba en el cuadro de abajo y empieza a jugar:</p>
+      <button type="button" class="trialCode" id="trCode" aria-label="Escribir el código de prueba"></button>
+      <p class="hint" style="margin:8px 0 0">Toca el código para escribirlo solo.</p>
+    </div>
+    <div class="trialState" id="trState" hidden></div>
     <input type="text" id="code" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">
     <label class="t"><input type="checkbox" id="terms"> <span>Entiendo que el código es de uso personal de mi familia y de un solo dispositivo, y que no puedo compartir ni redistribuir los juegos.</span></label>
     <button class="btn" id="bAct">Activar</button>
     <div class="err" id="actErr"></div>
   </div>
-  <div class="card">
-    <h2>Juegos educativos para niños</h2>
-    <p class="hint">Universo STEAM · Taller de Tareas crea juegos para aprender matemáticas jugando. Con un solo código tu familia disfruta todos los juegos, y se instalan en el celular, la tablet o el computador para usarlos también sin internet.</p>
-    <ul class="hint" style="padding-left:20px;margin:0"><li><b>Fábrica de Dulces: Sílabas Trabadas</b>: Practica las sílabas trabadas con Estrellita STEAM en la fábrica de dulces.</li><li><b>¡Magia con tus Dedos!</b>: Aprende las tablas de multiplicar del 1 al 10 usando tus manos, con mascota, tienda y retos.</li><li><b>OctoChef: Números Romanos</b>: Ayuda al pulpo chef a leer y escribir números romanos y gana monedas para sus accesorios.</li><li><b>Estrellita STEAM: Avería Galáctica</b>: Aprende las partes del computador para reparar tu nave espacial.</li></ul>
-  </div>
-  <div class="card" id="reqCard">
-    <h2>📩 ¿Aún no tienes un código?</h2>
-    <p class="hint">Déjanos tu WhatsApp o tu correo y te enviaremos tu código de acceso a los juegos.</p>
-    <input type="text" class="small" id="reqName" placeholder="Tu nombre (opcional)" maxlength="80" autocomplete="name">
-    <input type="text" class="small" id="reqContact" placeholder="Tu WhatsApp o correo" maxlength="120" autocomplete="email" inputmode="email">
-    <input type="text" id="reqHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-    <button class="btn alt" id="bReq">Solicitar acceso a los juegos</button>
-    <div class="err" id="reqErr"></div><div class="okmsg" id="reqOk" hidden></div>
-  </div>
 </section>
 
 <section id="vLib" hidden>
   <div class="warn" id="needVerify" hidden>Hace tiempo que no verificamos tu código. Conéctate a internet para seguir jugando.</div>
+  <div class="lockBar" id="lockBar" hidden></div>
   <div class="grBar" id="grBar" hidden role="tablist" aria-label="Grado"></div>
   <div id="home">
     <p class="hint" style="text-align:center;margin:0 0 12px">Elige una ficha para ver sus asignaturas y juegos.</p>
@@ -312,7 +337,23 @@ input.small{font:600 16px Quicksand,Arial,sans-serif;letter-spacing:0;text-align
     </div>
     <p class="hint" id="iosHint" hidden>En iPhone o iPad: abre esta página en Safari, pulsa <b>Compartir</b> y elige <b>Añadir a pantalla de inicio</b>.</p>
     <p class="hint" id="dl" style="margin:8px 0 0"></p>
-    <p class="hint" style="margin:8px 0 0">Código activo en este dispositivo: <span class="pill" id="lcode"></span></p>
+    <p class="hint" id="licLine" style="margin:8px 0 0">Código activo en este dispositivo: <span class="pill" id="lcode"></span></p>
+  </div>
+</section>
+<section id="vInfo" hidden>
+  <div class="card">
+    <h2>Juegos educativos para niños</h2>
+    <p class="hint">Universo STEAM · Taller de Tareas crea juegos para aprender matemáticas jugando. Con un solo código tu familia disfruta todos los juegos, y se instalan en el celular, la tablet o el computador para usarlos también sin internet.</p>
+    <ul class="hint" style="padding-left:20px;margin:0"><li><b>Fábrica de Dulces: Sílabas Trabadas</b>: Practica las sílabas trabadas con Estrellita STEAM en la fábrica de dulces.</li><li><b>¡Magia con tus Dedos!</b>: Aprende las tablas de multiplicar del 1 al 10 usando tus manos, con mascota, tienda y retos.</li><li><b>OctoChef: Números Romanos</b>: Ayuda al pulpo chef a leer y escribir números romanos y gana monedas para sus accesorios.</li><li><b>Estrellita STEAM: Avería Galáctica</b>: Aprende las partes del computador para reparar tu nave espacial.</li></ul>
+  </div>
+  <div class="card" id="reqCard">
+    <h2>📩 ¿Aún no tienes un código?</h2>
+    <p class="hint">Déjanos tu WhatsApp o tu correo y te enviaremos tu código de acceso a los juegos.</p>
+    <input type="text" class="small" id="reqName" placeholder="Tu nombre (opcional)" maxlength="80" autocomplete="name">
+    <input type="text" class="small" id="reqContact" placeholder="Tu WhatsApp o correo" maxlength="120" autocomplete="email" inputmode="email">
+    <input type="text" id="reqHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <button class="btn alt" id="bReq">Solicitar acceso a los juegos</button>
+    <div class="err" id="reqErr"></div><div class="okmsg" id="reqOk" hidden></div>
   </div>
 </section>
 <div class="card" id="dona">
@@ -321,7 +362,7 @@ input.small{font:600 16px Quicksand,Arial,sans-serif;letter-spacing:0;text-align
   <div id="campBox"></div>
   <div id="donaBox"></div>
 </div>
-<p class="hint" style="text-align:center;margin-top:18px">© Universo STEAM · Taller de Tareas · Versión B34 · <a href="#" id="bRefresh" style="color:inherit">🔄 Buscar actualización</a></p>
+<p class="hint" style="text-align:center;margin-top:18px">© Universo STEAM · Taller de Tareas · Versión B36 · <a href="#" id="bRefresh" style="color:inherit">🔄 Buscar actualización</a></p>
 </main>
 
 <div id="anun" hidden role="dialog" aria-modal="true" aria-labelledby="anTit">
@@ -340,6 +381,16 @@ input.small{font:600 16px Quicksand,Arial,sans-serif;letter-spacing:0;text-align
 
 <div id="campLb" hidden role="dialog" aria-modal="true" aria-label="Imagen de la campaña"><button id="lbX" aria-label="Cerrar imagen">✕</button><div class="lbBox"><img id="lbImg" alt="Imagen de la campaña"><div class="campHot" id="lbLinks"></div></div><div id="lbHint" hidden>Toca una columna para visitar su enlace · toca el fondo negro para volver</div></div>
 
+<div id="exitDlg" hidden role="alertdialog" aria-modal="true" aria-labelledby="exT" aria-describedby="exP">
+  <div class="exCard">
+    <img class="exStar" src="icon-192.png" alt="">
+    <h2 id="exT">¿Quieres salir del juego?</h2>
+    <p id="exP">Si sales ahora, volverás al menú de juegos de Universo STEAM y dejarás de jugar.</p>
+    <button class="btn stay" id="exStay">Seguir jugando</button>
+    <button class="btn ghost" id="exLeave">Sí, salir</button>
+  </div>
+</div>
+
 <div id="player" hidden>
   <div id="pbar"><button id="pback">← Volver</button><span id="ptitle"></span></div>
   <iframe id="frame" title="Juego" sandbox="allow-scripts allow-same-origin allow-modals allow-forms" allow="fullscreen; autoplay"></iframe>
@@ -357,10 +408,20 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b64u8=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 let lic=null,CAT=[],db=null,auth=null,cur=null,deferred=null;
+const TLS='steamjuegos_trial',TCS='steamjuegos_tcfg',TDEF={on:true,code:'PRUEBA10DIAS',days:10};
+let TCFG=Object.assign({},TDEF),TR=null,GIMG={},skipPop=0;
 const getLic=()=>{try{return JSON.parse(localStorage.getItem(LS)||'null');}catch(e){return null;}};
 const setLic=v=>{try{v?localStorage.setItem(LS,JSON.stringify(v)):localStorage.removeItem(LS);}catch(e){}};
+const getTR=()=>{try{return JSON.parse(localStorage.getItem(TLS)||'null');}catch(e){return null;}};
+const setTR=v=>{try{v?localStorage.setItem(TLS,JSON.stringify(v)):localStorage.removeItem(TLS);}catch(e){}};
+const cleanCode=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
+const nowMs=()=>Math.max(Date.now(),(TR&&TR.seen)||0);
+const trLeft=()=>TR&&TR.start?TR.start+(TR.days||TCFG.days||10)*864e5-nowMs():-1;
+const trActive=()=>!!TR&&!!TR.k&&TCFG.on!==false&&trLeft()>0;
+const gameKey=()=>lic?lic.k:(trActive()?TR.k:null);
+const unlocked=()=>!!gameKey();
 const normCode=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12).replace(/(.{4})(?=.)/g,'$1-');
-const view=v=>{$('vAct').hidden=v!=='act';$('vLib').hidden=v!=='lib';};
+const view=()=>{const paid=!!lic;$('vAct').hidden=paid;$('vInfo').hidden=paid;$('vLib').hidden=false;};
 const msg=t=>{$('actErr').textContent=t||'';};
 const authReady=()=>new Promise((ok,no)=>{let done=false,off=null;off=auth.onAuthStateChanged(async x=>{if(done)return;done=true;try{if(off)off();}catch(e){}try{ok(x||(await auth.signInAnonymously()).user);}catch(e){no(e);}},no);});
 
@@ -372,6 +433,7 @@ async function activate(){
   if(!navigator.onLine)return msg('Para activar necesitas internet. Después podrás jugar sin conexión.');
   $('bAct').disabled=true;$('bAct').textContent='Activando…';
   const fail=m=>{msg(m);$('bAct').disabled=false;$('bAct').textContent='Activar';};
+  if(code===normCode(TCFG.code))return startTrial(fail);
   try{
     const u=await authReady(),ref=db.doc('codes/'+code),d=await ref.get();
     if(!d.exists)return fail('Ese código no es válido. Revísalo e inténtalo de nuevo.');
@@ -386,7 +448,41 @@ async function activate(){
     $('bAct').disabled=false;$('bAct').textContent='Activar';enter();
   }catch(e){fail(e.code==='permission-denied'?'Este código ya está en uso o no es válido.':'No se pudo activar ('+(e.code||e.message)+').');}
 }
-function lockOut(m){setLic(null);lic=null;view('act');msg(m);}
+function lockOut(m){setLic(null);lic=null;view();renderLib();msg(m);}
+async function startTrial(fail){
+  try{
+    if(TCFG.on===false)return fail('La prueba gratis no está disponible por ahora. Pide tu código a Universo STEAM.');
+    const u=await authReady(),ref=db.doc('trials/'+u.uid),days=TCFG.days||10;
+    let d=await ref.get({source:'server'});
+    if(!d.exists){await ref.set({start:firebase.firestore.FieldValue.serverTimestamp(),t:Date.now()});d=await ref.get({source:'server'});}
+    const st=d.data().start,start=st&&st.toMillis?st.toMillis():Date.now();
+    if(start+days*864e5<=Date.now()){TR={start,days,k:null,seen:Date.now()};setTR(TR);renderLib();return fail('La prueba gratis de este dispositivo ya terminó. Pide tu código a Universo STEAM para seguir jugando.');}
+    const k=await db.doc('gamekey/master').get();
+    if(!k.exists)return fail('Falta configurar la clave de los juegos. Avisa a Universo STEAM.');
+    TR={start,days,k:k.data().k,seen:Date.now()};setTR(TR);
+    $('code').value='';$('terms').checked=false;$('bAct').disabled=false;$('bAct').textContent='Activar';msg('');enter();window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){fail(e.code==='permission-denied'?'La prueba gratis aún no está activada en el servidor. Avisa a Universo STEAM.':'No se pudo iniciar la prueba ('+(e.code||e.message)+').');}
+}
+function renderAct(){
+  const act=trActive(),exp=!!TR&&!act&&!!TR.start&&trLeft()<=0,off=TCFG.on===false;
+  $('actT').textContent=act?'🎟️ ¿Ya tienes tu código de Universo STEAM?':'🔒 Escribe un código para jugar';
+  $('actH').textContent=act?'Escríbelo aquí para jugar sin límite de tiempo. Queda guardado en este dispositivo y después podrás jugar también sin internet.':'Ya puedes ver las fichas y los juegos, pero para jugar escribe el código de prueba gratis (aparece aquí abajo) o el código que te entregó Universo STEAM. Queda guardado en este dispositivo y después podrás jugar también sin internet.';
+  $('trialBox').hidden=!(!act&&!exp&&!off);$('trCode').textContent=normCode(TCFG.code);$('trDays').textContent=TCFG.days||10;
+  const bar=$('lockBar'),ts=$('trState');ts.hidden=true;
+  if(act){const d=Math.max(1,Math.ceil(trLeft()/864e5));bar.className='lockBar ok';bar.innerHTML='🎁 Prueba gratis activa: te quedan <b>'+d+' día'+(d===1?'':'s')+'</b>. Cuando termine, escribe tu código de Universo STEAM para seguir jugando.';bar.hidden=false;}
+  else if(!lic){bar.className='lockBar';bar.innerHTML=exp?'⏰ Tu prueba gratis terminó. Escribe tu código de Universo STEAM para volver a jugar.':'🔒 Los juegos están bloqueados. Escribe el código de prueba o tu código de Universo STEAM para jugar.';bar.hidden=false;}
+  else bar.hidden=true;
+}
+function needUnlock(){const c=$('actCard');window.scrollTo({top:0,behavior:'smooth'});c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');setTimeout(()=>{try{$('code').focus({preventScroll:true});}catch(e){}},450);}
+function applyTcfg(o){o=o||{};const c=cleanCode(o.code);TCFG={on:o.on!==false,code:c.length===12?c:TDEF.code,days:Math.max(1,Math.min(90,parseInt(o.days)||TDEF.days))};}
+async function loadTrialCfg(){
+  try{applyTcfg(JSON.parse(localStorage.getItem(TCS)||'null'));}catch(e){}
+  if(db&&navigator.onLine){try{const d=await db.doc('trial/config').get();if(d.exists){const o=d.data();applyTcfg(o);try{localStorage.setItem(TCS,JSON.stringify({on:o.on,code:o.code,days:o.days}));}catch(e){}}}catch(e){}}
+}
+async function loadGImgs(){
+  try{GIMG=JSON.parse(localStorage.getItem('steamjuegos_gimgs')||'{}');}catch(e){GIMG={};}
+  if(db&&navigator.onLine){try{const d=await db.doc('catalog/gimgs').get();GIMG=d.exists?d.data():{};try{localStorage.setItem('steamjuegos_gimgs',JSON.stringify(GIMG));}catch(e){}}catch(e){}}
+}
 async function revalidate(){
   const warn=$('needVerify');warn.hidden=true;
   if(db&&navigator.onLine){
@@ -464,8 +560,10 @@ const dimOf=k=>STEAM.find(x=>x.k===k);
 const gamesOf=(k,sub)=>CAT.map((g,i)=>({g,i})).filter(x=>inGrade(x.g)&&subsOf(x.g).some(y=>dimOfSub(y)===k&&(!sub||y===sub)));
 function gameCard(g,i,d){
   d=d||dimOf(dimOfSub(subsOf(g)[0]));
-  const st=d?' style="--gp:'+d.p+';--gc:'+d.c+'"':'';
-  return '<div class="g'+(d?' gc':'')+'"'+st+'><div class="e"'+(d?'':' style="background:'+esc(g.color||'#9C88FF')+'22"')+'>'+esc(g.emoji||'🎮')+'</div><h3>'+esc(g.title)+'</h3><p>'+esc(g.desc||'')+'</p>'+(gradeLabel(g)?'<span class="gt">🎓 '+esc(gradeLabel(g))+'</span>':'')+'<button class="btn" data-i="'+i+'">▶ Jugar</button></div>';
+  const st=d?' style="--gp:'+d.p+';--gc:'+d.c+'"':'',img=GIMG[g.id],has=!!img&&/^data:image\//.test(img),lk=!unlocked();
+  const lock=lk?'<span class="lkb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5" fill="#fff"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>':'';
+  const ban='<div class="e'+(has?'':' nod')+'"'+(d?'':' style="background:'+esc(g.color||'#9C88FF')+'22"')+'>'+(has?'<img alt="'+esc(g.title)+'" src="'+img+'">':'<img class="def" alt="" src="icon-192.png">')+lock+'</div>';
+  return '<div class="g'+(d?' gc':'')+(lk?' lk':'')+'"'+st+'>'+ban+'<h3>'+esc(g.title)+'</h3><p>'+esc(g.desc||'')+'</p>'+(gradeLabel(g)?'<span class="gt">🎓 '+esc(gradeLabel(g))+'</span>':'')+'<button class="btn'+(lk?' lockb':'')+'" data-i="'+i+'">'+(lk?'Desbloquear para jugar':'▶ Jugar')+'</button></div>';
 }
 function bindPlay(root){root.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>play(CAT[+b.dataset.i]));}
 function renderHome(){
@@ -489,7 +587,8 @@ function renderDim(){
 function openDim(k,push){VD={d:k,s:''};$('home').hidden=true;$('dimv').hidden=false;renderDim();window.scrollTo(0,0);if(push)history.pushState({d:k},'');}
 function goHome(){VD={d:null,s:''};$('dimv').hidden=true;$('home').hidden=false;renderHome();window.scrollTo(0,0);}
 function renderLib(){
-  $('lcode').textContent='••••-••••-'+lic.code.slice(-4);
+  $('licLine').hidden=!lic;if(lic)$('lcode').textContent='••••-••••-'+lic.code.slice(-4);
+  renderAct();
   renderGrBar();
   if(VD.d)renderDim();else renderHome();
 }
@@ -567,29 +666,42 @@ function openAnun(det){
 function closeAnun(){$('anun').hidden=true;if(hasDona())$('fabDona').hidden=false;}
 $('anDonar').onclick=()=>openAnun(true);$('anCerrar').onclick=closeAnun;$('anX').onclick=closeAnun;$('lbX').onclick=closeCampLb;$('fabDona').onclick=()=>{openAnun(true);loadCamp();};
 $('anun').addEventListener('click',e=>{if(e.target.id==='anun')closeAnun();});
-function enter(){view('lib');renderLib();revalidate();prefetch();}
+function enter(){view();renderLib();if(lic)revalidate();if(unlocked())prefetch();}
 async function decrypt(buf,kb64){
   const key=await crypto.subtle.importKey('raw',b64u8(kb64),'AES-GCM',false,['decrypt']);
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
   return new TextDecoder().decode(pt);
 }
 async function play(g){
+  if(!unlocked()){needUnlock();return;}
   if(!$('needVerify').hidden){alert('Conéctate a internet para verificar tu código y seguir jugando.');return;}
   try{
-    const html=await decrypt(await getBytes(g),lic.k);
+    const html=await decrypt(await getBytes(g),gameKey());
     cur=URL.createObjectURL(new Blob([html],{type:'text/html'}));
     $('frame').src=cur;$('ptitle').textContent=g.title;$('player').hidden=false;$('fabDona').hidden=true;history.pushState({p:1},'');
   }catch(e){alert('No se pudo abrir el juego. Conéctate a internet una vez para descargarlo. ('+(e.message||e)+')');}
 }
-function closeGame(){if(!$('player').hidden){$('player').hidden=true;if(hasDona()&&$('anun').hidden)$('fabDona').hidden=false;$('frame').src='about:blank';if(cur){URL.revokeObjectURL(cur);cur=null;}}}
-$('pback').onclick=()=>{if(history.state&&history.state.p)history.back();else closeGame();};
-addEventListener('popstate',()=>{const was=!$('player').hidden;closeGame();if(!was&&VD.d)goHome();});
+function closeGame(){$('exitDlg').hidden=true;if(!$('player').hidden){$('player').hidden=true;if(hasDona()&&$('anun').hidden)$('fabDona').hidden=false;$('frame').src='about:blank';if(cur){URL.revokeObjectURL(cur);cur=null;}}}
+function askExit(){if($('player').hidden)return;$('exitDlg').hidden=false;try{$('exStay').focus();}catch(e){}}
+function stayGame(){$('exitDlg').hidden=true;}
+function leaveGame(){
+  closeGame();
+  if(history.state&&history.state.p){skipPop++;setTimeout(()=>{skipPop=0;},800);history.back();}
+}
+$('pback').onclick=askExit;$('exStay').onclick=stayGame;$('exLeave').onclick=leaveGame;
+$('exitDlg').addEventListener('click',e=>{if(e.target.id==='exitDlg')stayGame();});
+addEventListener('popstate',()=>{
+  if(skipPop>0){skipPop--;return;}
+  if(!$('player').hidden){history.pushState({p:1},'');askExit();return;}
+  if(VD.d)goHome();
+});
 $('dimBack').onclick=()=>{goHome();};
 addEventListener('pageshow',e=>{if(e.persisted&&hasDona()){openAnun(false);loadCamp();}});
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('campLb').hidden)closeCampLb();else if(!$('anun').hidden)closeAnun();else closeGame();}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('exitDlg').hidden)stayGame();else if(!$('campLb').hidden)closeCampLb();else if(!$('anun').hidden)closeAnun();else if(!$('player').hidden)askExit();}});
 $('code').addEventListener('input',e=>{e.target.value=normCode(e.target.value);});
 $('code').addEventListener('keydown',e=>{if(e.key==='Enter')activate();});
 $('bAct').onclick=activate;
+$('trCode').onclick=()=>{$('code').value=normCode(TCFG.code);try{$('code').focus();}catch(e){}};
 $('bRefresh').onclick=async e=>{e.preventDefault();try{const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.unregister()));const c=await caches.open(CACHE);const ks=await c.keys();await Promise.all(ks.filter(q=>!/\.enc$/.test(q.url)).map(q=>c.delete(q)));}catch(er){}location.href=location.pathname+'?v='+Date.now();};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('inst').hidden=false;});
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();deferred=null;$('inst').hidden=true;}};
@@ -599,16 +711,19 @@ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventList
 renderDona();
 (async function init(){
   if(typeof firebase!=='undefined'){try{const a=firebase.initializeApp(CFG,'juegos');auth=a.auth();db=a.firestore();}catch(e){}}
-  await loadCatalog();await loadCovers();await loadColors();
-  lic=getLic();
-  if(lic){enter();}else view('act');
+  if(db&&navigator.onLine){try{await authReady();}catch(e){}}
+  await loadCatalog();await loadCovers();await loadColors();await loadGImgs();await loadTrialCfg();
+  lic=getLic();TR=getTR();if(TR){TR.seen=Math.max(TR.seen||0,Date.now());setTR(TR);}
+  enter();
   loadCamp();
   /* Cambios hechos desde Admin (colores, carátulas, juegos) se reflejan solos, sin recargar */
-  const redraw=()=>{if(lic&&!$('vLib').hidden)renderLib();};
+  const redraw=()=>{if(!$('vLib').hidden)renderLib();};
   if(db){
     try{db.doc('catalog/colors').onSnapshot(d=>{const o=d.exists?d.data():{};try{localStorage.setItem('steamjuegos_cols',JSON.stringify(o));}catch(e){}applyCols(o);redraw();},()=>{});}catch(e){}
     try{db.doc('catalog/covers').onSnapshot(d=>{COV=d.exists?d.data():{};try{localStorage.setItem('steamjuegos_covers',JSON.stringify(COV));}catch(e){}redraw();},()=>{});}catch(e){}
     try{db.doc('catalog/games').onSnapshot(async()=>{await loadCatalog();redraw();},()=>{});}catch(e){}
+    try{db.doc('catalog/gimgs').onSnapshot(d=>{GIMG=d.exists?d.data():{};try{localStorage.setItem('steamjuegos_gimgs',JSON.stringify(GIMG));}catch(e){}redraw();},()=>{});}catch(e){}
+    try{db.doc('trial/config').onSnapshot(d=>{if(d.exists){const o=d.data();applyTcfg(o);try{localStorage.setItem(TCS,JSON.stringify({on:o.on,code:o.code,days:o.days}));}catch(e){}}redraw();},()=>{});}catch(e){}
   }
   document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'){await loadColors();await loadCovers();redraw();}});
   if(hasDona())setTimeout(()=>openAnun(false),600);

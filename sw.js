@@ -13,3 +13,5 @@ self.addEventListener('fetch',e=>{
 });
 
 /* B34: siempre pide la versión más nueva al servidor */
+
+/* B36: prueba gratis, imagenes de juegos y ventana de salida */
