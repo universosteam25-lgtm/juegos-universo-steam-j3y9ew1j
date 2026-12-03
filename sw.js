@@ -14,4 +14,4 @@ self.addEventListener('fetch',e=>{
 
 /* B34: siempre pide la versión más nueva al servidor */
 
-/* B36: prueba gratis, imagenes de juegos y ventana de salida */
+/* B38: Prueba base con juegos elegidos, emoji o imagen, buscador con etiquetas (antes B36: imagenes y ventana de salida) */
